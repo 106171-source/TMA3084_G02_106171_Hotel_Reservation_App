@@ -29,18 +29,38 @@ class _RoomListPageState extends State<RoomListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Choose Your Room')),
+      appBar: AppBar(title: const Text('Choose Your Room'), centerTitle: true),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: Text('Check-in ${widget.checkIn}'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.people),
-              title: Text('${widget.guests} guests'),
+            // Visual change: gradient summary card (replaces the two ListTiles)
+            Container(
+              margin: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [scheme.primary, scheme.tertiary],
+                ),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  const Icon(Icons.calendar_month, color: Colors.white),
+                  Text(
+                    'Check-in ${widget.checkIn}',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  const Icon(Icons.people, color: Colors.white),
+                  Text(
+                    '${widget.guests} guests',
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ],
+              ),
             ),
             ExpansionPanelList(
               expansionCallback: (int index, bool isExpanded) {

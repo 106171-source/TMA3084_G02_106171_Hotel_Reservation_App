@@ -12,7 +12,7 @@ class HotelApp extends StatelessWidget {
     return MaterialApp(
       title: 'Hotel Reservation',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color.fromARGB(255, 225, 61, 170)),
         useMaterial3: true,
       ),
       home: const BookingFormPage(),
