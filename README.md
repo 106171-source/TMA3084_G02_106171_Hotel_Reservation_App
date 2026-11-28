@@ -1,17 +1,14 @@
-# hotel_reservation_app
+# Hotel Reservation App
 
-A new Flutter project.
+[![CI](https://github.com/106171-source/TMA3084_G02_106171_Hotel_Reservation_App/actions/workflows/ci.yml/badge.svg)](https://github.com/106171-source/TMA3084_G02_106171_Hotel_Reservation_App/actions/workflows/ci.yml)
 
-## Getting Started
+TMA3084 Software Engineering Laboratory, Group G02, Lab 06 Lesson 08.
 
-This project is a starting point for a Flutter application.
+A Flutter hotel booking prototype with a validated booking form and a room list.
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Booking form with validation for name, phone, check-in date, and hotel policy
+- Date picker, guest slider, room type buttons, and breakfast switch
+- Room list screen with one expansion panel for each room type
+- 22 automated tests, with CI running analyze, tests, and a 60% coverage gate
