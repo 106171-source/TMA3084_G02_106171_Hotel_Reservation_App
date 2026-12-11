@@ -8,7 +8,11 @@ Future<void> pumpForm(WidgetTester tester) async {
   tester.view.physicalSize = const Size(800, 2400);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(const MaterialApp(home: BookingFormPage()));
+  await tester.pumpWidget(
+    MaterialApp(
+      home: BookingFormPage(reservationSaver: (_) async {}),
+    ),
+  );
 }
 
 /// Finds a TextFormField by its label text, not by its position.

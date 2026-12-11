@@ -6,8 +6,15 @@ import 'room_list_page.dart';
 import 'room_type.dart';
 import 'validators.dart';
 
+typedef ReservationSaver = Future<void> Function(
+  Map<String, dynamic> reservation,
+);
+
 class BookingFormPage extends StatefulWidget {
-  const BookingFormPage({super.key});
+  const BookingFormPage({super.key, this.reservationSaver});
+
+  /// Optional writer for tests. The app defaults to Cloud Firestore.
+  final ReservationSaver? reservationSaver;
 
   @override
   State<BookingFormPage> createState() => _BookingFormPageState();
@@ -62,18 +69,27 @@ class _BookingFormPageState extends State<BookingFormPage> {
     final checkInText = MaterialLocalizations.of(context)
         .formatShortDate(_checkIn!);
 
+    final reservation = <String, dynamic>{
+      'guestName': guest,
+      'phone': _phoneController.text.trim(),
+      'checkIn': Timestamp.fromDate(_checkIn!),
+      'guests': _guests.round(),
+      'roomType': _room.name,
+      'includeBreakfast': _breakfast,
+      'policyAccepted': _accepted,
+      'hotelName': 'Grand RosiePosie Hotel',
+      'createdAt': FieldValue.serverTimestamp(),
+    };
+
     try {
-      await FirebaseFirestore.instance.collection('reservations').add({
-        'guestName': guest,
-        'phone': _phoneController.text.trim(),
-        'checkIn': Timestamp.fromDate(_checkIn!),
-        'guests': _guests.round(),
-        'roomType': _room.name,
-        'includeBreakfast': _breakfast,
-        'policyAccepted': _accepted,
-        'hotelName': 'Grand RosiePosie Hotel',
-        'createdAt': FieldValue.serverTimestamp(),
-      });
+      final saver = widget.reservationSaver;
+      if (saver != null) {
+        await saver(reservation);
+      } else {
+        await FirebaseFirestore.instance
+            .collection('reservations')
+            .add(reservation);
+      }
     } on FirebaseException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
