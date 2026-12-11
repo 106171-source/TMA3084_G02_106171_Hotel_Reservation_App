@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'ai_assistant_page.dart';
 import 'room_list_page.dart';
 import 'room_type.dart';
 import 'validators.dart';
@@ -46,7 +48,7 @@ class _BookingFormPageState extends State<BookingFormPage> {
     });
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final formIsValid = _formKey.currentState!.validate();
     final dateError = validateCheckIn(_checkIn);
     final policyError = validateAgreement(_accepted);
@@ -59,6 +61,28 @@ class _BookingFormPageState extends State<BookingFormPage> {
     final guest = _nameController.text.trim();
     final checkInText = MaterialLocalizations.of(context)
         .formatShortDate(_checkIn!);
+
+    try {
+      await FirebaseFirestore.instance.collection('reservations').add({
+        'guestName': guest,
+        'phone': _phoneController.text.trim(),
+        'checkIn': Timestamp.fromDate(_checkIn!),
+        'guests': _guests.round(),
+        'roomType': _room.name,
+        'includeBreakfast': _breakfast,
+        'policyAccepted': _accepted,
+        'hotelName': 'Grand RosiePosie Hotel',
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } on FirebaseException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not save booking: ${e.message}')),
+      );
+      return;
+    }
+
+    if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text('Booking saved for $guest')));
     Navigator.push(
@@ -180,7 +204,30 @@ class _BookingFormPageState extends State<BookingFormPage> {
     final checkIn = _checkIn;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Book a Room'), centerTitle: true),
+      appBar: AppBar(
+        title: const Text('Book a Room'),
+        centerTitle: true,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                visualDensity: VisualDensity.compact,
+              ),
+              icon: const Icon(Icons.auto_awesome),
+              label: const Text('Ask AI'),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AiAssistantPage(),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(

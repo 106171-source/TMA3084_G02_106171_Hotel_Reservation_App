@@ -1,8 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_database/firebase_database.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 
-import 'booking_form_page.dart';
+import 'auth_choice_page.dart';
+import 'firebase_options.dart';
 
-void main() => runApp(const HotelApp());
+final db = FirebaseDatabase.instanceFor(
+  app: Firebase.app(),
+  databaseURL: 'https://tma3084-lab07-defdb-default-rtdb.asia-southeast1.firebasedatabase.app',
+);
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await FirebaseAppCheck.instance.activate(
+    providerWeb: WebDebugProvider(),
+  );
+
+  runApp(const HotelApp());
+}
 
 class HotelApp extends StatelessWidget {
   const HotelApp({super.key});
@@ -17,7 +35,7 @@ class HotelApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      home: const BookingFormPage(),
+      home: const AuthChoicePage(),
     );
   }
 }
