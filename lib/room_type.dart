@@ -43,4 +43,3 @@ List<RoomType> buildRooms(RoomPreference preferred) {
     ),
   ];
 }
-

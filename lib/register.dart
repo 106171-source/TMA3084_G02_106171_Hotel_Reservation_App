@@ -37,15 +37,16 @@ class _RegisterPageState extends State<RegisterPage> {
     try {
       final credential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(
-        email: _emailController.text.trim(),
-        password: _passwordController.text,
-      );
+            email: _emailController.text.trim(),
+            password: _passwordController.text,
+          );
 
       final user = credential.user;
       if (user == null) {
         throw FirebaseAuthException(
           code: 'user-not-created',
-          message: 'Firebase tidak memulangkan akaun pengguna selepas pendaftaran.',
+          message:
+              'Firebase tidak memulangkan akaun pengguna selepas pendaftaran.',
         );
       }
 
@@ -59,9 +60,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
       if (!mounted) return;
       Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute<void>(
-          builder: (_) => const BookingFormPage(),
-        ),
+        MaterialPageRoute<void>(builder: (_) => const BookingFormPage()),
         (route) => false,
       );
     } on FirebaseAuthException catch (e) {
@@ -69,7 +68,8 @@ class _RegisterPageState extends State<RegisterPage> {
       final message = switch (e.code) {
         'email-already-in-use' => 'Email ini sudah didaftarkan.',
         'invalid-email' => 'Format email tidak sah.',
-        'weak-password' => 'Password terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.',
+        'weak-password' =>
+          'Password terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.',
         'operation-not-allowed' =>
           'Aktifkan Email/Password di Firebase Authentication dahulu.',
         'network-request-failed' =>
@@ -78,13 +78,14 @@ class _RegisterPageState extends State<RegisterPage> {
           'Firebase belum memulangkan akaun. Cuba daftar semula.',
         _ => e.message ?? 'Pendaftaran gagal. Cuba lagi.',
       };
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak dapat mendaftar. Semak sambungan internet.')),
+        const SnackBar(
+          content: Text('Tidak dapat mendaftar. Semak sambungan internet.'),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -131,13 +132,13 @@ class _RegisterPageState extends State<RegisterPage> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
                                 Container(
-                              color: colors.primaryContainer,
-                              child: Icon(
-                                Icons.hotel,
-                                size: 76,
-                                color: colors.primary,
-                              ),
-                            ),
+                                  color: colors.primaryContainer,
+                                  child: Icon(
+                                    Icons.hotel,
+                                    size: 76,
+                                    color: colors.primary,
+                                  ),
+                                ),
                           ),
                           DecoratedBox(
                             decoration: BoxDecoration(
@@ -182,9 +183,9 @@ class _RegisterPageState extends State<RegisterPage> {
                   Text(
                     'Create account',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: colors.primary,
-                        ),
+                      fontWeight: FontWeight.bold,
+                      color: colors.primary,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
@@ -203,7 +204,8 @@ class _RegisterPageState extends State<RegisterPage> {
                             label: 'Full name',
                             icon: Icons.person_outline,
                           ),
-                          validator: (value) => value == null || value.trim().isEmpty
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
                               ? 'Enter your name.'
                               : null,
                         ),
@@ -231,7 +233,9 @@ class _RegisterPageState extends State<RegisterPage> {
                             label: 'Password',
                             icon: Icons.lock_outline,
                             suffixIcon: IconButton(
-                              tooltip: _hidePassword ? 'Show password' : 'Hide password',
+                              tooltip: _hidePassword
+                                  ? 'Show password'
+                                  : 'Hide password',
                               onPressed: () => setState(
                                 () => _hidePassword = !_hidePassword,
                               ),
@@ -268,7 +272,8 @@ class _RegisterPageState extends State<RegisterPage> {
                               ),
                             ),
                           ),
-                          validator: (value) => value != _passwordController.text
+                          validator: (value) =>
+                              value != _passwordController.text
                               ? 'Passwords do not match.'
                               : null,
                         ),
@@ -286,7 +291,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                     ),
                                   )
                                 : const Icon(Icons.person_add_alt_1),
-                            label: Text(_isLoading ? 'Creating account...' : 'Register'),
+                            label: Text(
+                              _isLoading ? 'Creating account...' : 'Register',
+                            ),
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               backgroundColor: colors.primary,

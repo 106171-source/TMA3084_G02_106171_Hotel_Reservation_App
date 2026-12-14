@@ -46,21 +46,23 @@ class _LoginPageState extends State<LoginPage> {
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       final message = switch (e.code) {
-        'invalid-credential' || 'wrong-password' || 'user-not-found' =>
-          'Email atau password tidak betul.',
+        'invalid-credential' ||
+        'wrong-password' ||
+        'user-not-found' => 'Email atau password tidak betul.',
         'invalid-email' => 'Format email tidak sah.',
         'user-disabled' => 'Akaun ini telah dinyahaktifkan.',
         'operation-not-allowed' =>
           'Aktifkan Email/Password di Firebase Authentication dahulu.',
         _ => e.message ?? 'Log in gagal. Cuba lagi.',
       };
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak dapat log in. Semak sambungan internet.')),
+        const SnackBar(
+          content: Text('Tidak dapat log in. Semak sambungan internet.'),
+        ),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -94,13 +96,13 @@ class _LoginPageState extends State<LoginPage> {
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
                                 Container(
-                              color: colors.primaryContainer,
-                              child: Icon(
-                                Icons.hotel,
-                                size: 76,
-                                color: colors.primary,
-                              ),
-                            ),
+                                  color: colors.primaryContainer,
+                                  child: Icon(
+                                    Icons.hotel,
+                                    size: 76,
+                                    color: colors.primary,
+                                  ),
+                                ),
                           ),
                           DecoratedBox(
                             decoration: BoxDecoration(
@@ -135,9 +137,9 @@ class _LoginPageState extends State<LoginPage> {
                   Text(
                     'Welcome back',
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: colors.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      color: colors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   const Text('Enter your email and password to continue.'),
@@ -173,7 +175,9 @@ class _LoginPageState extends State<LoginPage> {
                             labelText: 'Password',
                             prefixIcon: const Icon(Icons.lock_outline),
                             suffixIcon: IconButton(
-                              tooltip: _hidePassword ? 'Show password' : 'Hide password',
+                              tooltip: _hidePassword
+                                  ? 'Show password'
+                                  : 'Hide password',
                               onPressed: () => setState(
                                 () => _hidePassword = !_hidePassword,
                               ),
@@ -206,7 +210,9 @@ class _LoginPageState extends State<LoginPage> {
                                     ),
                                   )
                                 : const Icon(Icons.login),
-                            label: Text(_isLoading ? 'Logging in...' : 'Log in'),
+                            label: Text(
+                              _isLoading ? 'Logging in...' : 'Log in',
+                            ),
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 16),
                               backgroundColor: colors.primary,
@@ -216,11 +222,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         const SizedBox(height: 12),
                         TextButton(
-                          onPressed: () => Navigator.of(context).pushReplacement(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const RegisterPage(),
-                            ),
-                          ),
+                          onPressed: () => Navigator.of(context)
+                              .pushReplacement(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const RegisterPage(),
+                                ),
+                              ),
                           child: const Text('New user? Register here'),
                         ),
                       ],
