@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:free_map/free_map.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -45,6 +44,8 @@ class MapPage extends StatefulWidget {
 }
 
 class _MapPageState extends State<MapPage> {
+  static const String _mapTilerKey = String.fromEnvironment('MAPTILER_KEY');
+
   // FCSIT, UNIMAS: the map opens centred here (1.4647 N, 110.4272 E).
   static const LatLng _fcsit = LatLng(1.4647, 110.4272);
   static const double _startZoom = 16.0;
@@ -202,7 +203,6 @@ class _MapPageState extends State<MapPage> {
 
   @override
   Widget build(BuildContext context) {
-    final key = dotenv.env['MAPTILER_KEY'] ?? '';
     final nearestToFcsit = _nearestToFcsit;
 
     return Scaffold(
@@ -221,7 +221,7 @@ class _MapPageState extends State<MapPage> {
               TileLayer(
                 urlTemplate:
                     'https://api.maptiler.com/maps/openstreetmap/{z}/{x}/{y}.jpg'
-                    '?key=$key',
+                    '?key=$_mapTilerKey',
                 userAgentPackageName: 'com.example.hotel_reservation_app',
               ),
               MarkerLayer(
