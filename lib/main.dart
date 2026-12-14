@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import 'auth_choice_page.dart';
 import 'firebase_options.dart';
@@ -13,11 +14,10 @@ final db = FirebaseDatabase.instanceFor(
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await FirebaseAppCheck.instance.activate(
-    providerWeb: WebDebugProvider(),
-  );
+  await FirebaseAppCheck.instance.activate(providerWeb: WebDebugProvider());
 
   runApp(const HotelApp());
 }
