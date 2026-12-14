@@ -9,9 +9,7 @@ Future<void> pumpForm(WidgetTester tester) async {
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
-      home: BookingFormPage(reservationSaver: (_) async {}),
-    ),
+    MaterialApp(home: BookingFormPage(reservationSaver: (_) async {})),
   );
 }
 

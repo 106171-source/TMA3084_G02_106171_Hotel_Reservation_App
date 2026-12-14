@@ -10,9 +10,7 @@ class AuthChoicePage extends StatelessWidget {
       'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85';
 
   void _open(BuildContext context, Widget page) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => page),
-    );
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
   }
 
   Widget _hotelPanel(BuildContext context, {required bool rounded}) {
@@ -33,7 +31,10 @@ class AuthChoicePage extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Colors.transparent, Colors.black.withValues(alpha: 0.74)],
+              colors: [
+                Colors.transparent,
+                Colors.black.withValues(alpha: 0.74),
+              ],
             ),
           ),
         ),
@@ -85,9 +86,9 @@ class AuthChoicePage extends StatelessWidget {
                 'Welcome',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                      color: colors.primary,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  color: colors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -137,10 +138,7 @@ class AuthChoicePage extends StatelessWidget {
                     flex: 6,
                     child: _hotelPanel(context, rounded: false),
                   ),
-                  Expanded(
-                    flex: 5,
-                    child: _choicePanel(context),
-                  ),
+                  Expanded(flex: 5, child: _choicePanel(context)),
                 ],
               );
             }
