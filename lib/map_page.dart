@@ -20,7 +20,25 @@ double? _toDouble(Object? value) {
 }
 
 class MapPage extends StatefulWidget {
-  const MapPage({super.key});
+  const MapPage({
+    super.key,
+    this.isLocationServiceEnabled,
+    this.checkLocationPermission,
+    this.requestLocationPermission,
+    this.loadHotels = true,
+  });
+
+  @visibleForTesting
+  final Future<bool> Function()? isLocationServiceEnabled;
+
+  @visibleForTesting
+  final Future<LocationPermission> Function()? checkLocationPermission;
+
+  @visibleForTesting
+  final Future<LocationPermission> Function()? requestLocationPermission;
+
+  @visibleForTesting
+  final bool loadHotels;
 
   @override
   State<MapPage> createState() => _MapPageState();
@@ -43,7 +61,9 @@ class _MapPageState extends State<MapPage> {
   void initState() {
     super.initState();
     _map = MapController();
-    _loadHotels();
+    if (widget.loadHotels) {
+      _loadHotels();
+    }
   }
 
   @override
@@ -115,15 +135,21 @@ class _MapPageState extends State<MapPage> {
   // ---------- Part B3 and B4: GPS, nearest hotel, permission denied ----------
 
   Future<Position?> _getPosition() async {
-    final enabled = await Geolocator.isLocationServiceEnabled();
+    final enabled =
+        await (widget.isLocationServiceEnabled?.call() ??
+            Geolocator.isLocationServiceEnabled());
     if (!enabled) {
       _say('Location is turned off. Turn it on to find the nearest hotel.');
       return null;
     }
 
-    var permission = await Geolocator.checkPermission();
+    var permission =
+        await (widget.checkLocationPermission?.call() ??
+            Geolocator.checkPermission());
     if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
+      permission =
+          await (widget.requestLocationPermission?.call() ??
+              Geolocator.requestPermission());
     }
     if (permission == LocationPermission.denied ||
         permission == LocationPermission.deniedForever) {
