@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'service_page.dart';
+import 'map_page.dart';
 import 'ai_assistant_page.dart';
 import 'room_list_page.dart';
 import 'room_type.dart';
@@ -224,6 +226,22 @@ class _BookingFormPageState extends State<BookingFormPage> {
         title: const Text('Book a Room'),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: 'Hotel services',
+            icon: const Icon(Icons.room_service_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ServicePage()),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Hotel map',
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const MapPage()));
+            },
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 10),
             child: FilledButton.icon(

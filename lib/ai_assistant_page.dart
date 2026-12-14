@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 
 import 'ai_service.dart';
 import 'firebase_ai_service.dart';
+import 'with_backoff.dart';
 
 enum AiStatus { empty, loading, success, error }
 
 class AiAssistantPage extends StatefulWidget {
-  const AiAssistantPage({super.key});
+  const AiAssistantPage({super.key, this.service});
+
+  /// The AI service. The app uses Firebase AI Logic by default.
+  /// Tests pass a fake, so no Firebase or network is needed.
+  final AiService? service;
 
   @override
   State<AiAssistantPage> createState() => _AiAssistantPageState();
@@ -14,7 +19,9 @@ class AiAssistantPage extends StatefulWidget {
 
 class _AiAssistantPageState extends State<AiAssistantPage> {
   final _promptController = TextEditingController();
-  final _aiService = FirebaseAiService();
+
+  // Created only when needed, so a test with a fake never builds Firebase.
+  late final AiService _aiService = widget.service ?? FirebaseAiService();
 
   String _answer = '';
   String _error = '';
@@ -37,7 +44,8 @@ class _AiAssistantPageState extends State<AiAssistantPage> {
     });
 
     try {
-      final answer = await _aiService.ask(prompt);
+      // Waits and retries a few times when there are too many requests.
+      final answer = await withBackoff(() => _aiService.ask(prompt));
       if (!mounted) return;
       setState(() {
         _answer = answer;
@@ -59,21 +67,24 @@ class _AiAssistantPageState extends State<AiAssistantPage> {
   }
 
   Widget _statusContent() => switch (_status) {
-        AiStatus.empty => const Text('Ask to begin.'),
-        AiStatus.loading => const Center(
-            child: CircularProgressIndicator(),
-          ),
-        AiStatus.success => Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Text(_answer),
-            ),
-          ),
-        AiStatus.error => Text(
-            _error,
-            style: const TextStyle(color: Colors.red),
-          ),
-      };
+    AiStatus.empty => const Text('Ask to begin.'),
+    AiStatus.loading => const Center(child: CircularProgressIndicator()),
+    AiStatus.success => Card(
+      child: Padding(padding: const EdgeInsets.all(16), child: Text(_answer)),
+    ),
+    AiStatus.error => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(_error, style: const TextStyle(color: Colors.red)),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: _askGemini,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Try again'),
+        ),
+      ],
+    ),
+  };
 
   @override
   Widget build(BuildContext context) {
