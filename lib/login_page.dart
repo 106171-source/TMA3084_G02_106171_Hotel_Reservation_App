@@ -46,23 +46,20 @@ class _LoginPageState extends State<LoginPage> {
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       final message = switch (e.code) {
-        'invalid-credential' ||
-        'wrong-password' ||
-        'user-not-found' => 'Email atau password tidak betul.',
-        'invalid-email' => 'Format email tidak sah.',
-        'user-disabled' => 'Akaun ini telah dinyahaktifkan.',
+        'invalid-credential' || 'wrong-password' || 'user-not-found' =>
+          'Email or password is incorrect.',
+        'invalid-email' => 'Invalid email format.',
+        'user-disabled' => 'This account has been disabled.',
         'operation-not-allowed' =>
-          'Aktifkan Email/Password di Firebase Authentication dahulu.',
-        _ => e.message ?? 'Log in gagal. Cuba lagi.',
+          'Enable Email/Password in Firebase Authentication first.',
+        _ => e.message ?? 'Login failed. Please try again.',
       };
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Tidak dapat log in. Semak sambungan internet.'),
-        ),
+        const SnackBar(content: Text('Unable to log in. Check your internet connection.')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);

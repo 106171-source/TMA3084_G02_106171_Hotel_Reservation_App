@@ -45,8 +45,7 @@ class _RegisterPageState extends State<RegisterPage> {
       if (user == null) {
         throw FirebaseAuthException(
           code: 'user-not-created',
-          message:
-              'Firebase tidak memulangkan akaun pengguna selepas pendaftaran.',
+          message: 'Firebase did not return a user account after registration.',
         );
       }
 
@@ -66,26 +65,24 @@ class _RegisterPageState extends State<RegisterPage> {
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
       final message = switch (e.code) {
-        'email-already-in-use' => 'Email ini sudah didaftarkan.',
-        'invalid-email' => 'Format email tidak sah.',
+        'email-already-in-use' => 'This email is already registered.',
+        'invalid-email' => 'Invalid email format.',
         'weak-password' =>
-          'Password terlalu lemah. Gunakan sekurang-kurangnya 6 aksara.',
+          'Password is too weak. Use at least 6 characters.',
         'operation-not-allowed' =>
-          'Aktifkan Email/Password di Firebase Authentication dahulu.',
+          'Enable Email/Password in Firebase Authentication first.',
         'network-request-failed' =>
-          'Sambungan internet gagal. Semak internet dan cuba lagi.',
+          'Internet connection failed. Check your connection and try again.',
         'user-not-created' =>
-          'Firebase belum memulangkan akaun. Cuba daftar semula.',
-        _ => e.message ?? 'Pendaftaran gagal. Cuba lagi.',
+          'Firebase did not return an account. Please register again.',
+        _ => e.message ?? 'Registration failed. Please try again.',
       };
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(message)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Tidak dapat mendaftar. Semak sambungan internet.'),
-        ),
+        const SnackBar(content: Text('Unable to register. Check your internet connection.')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
